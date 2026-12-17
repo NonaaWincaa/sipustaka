@@ -1,0 +1,24 @@
+$kind: http-request
+name: POST /api/tasks status tidak valid (422)
+description: POST /api/tasks status tidak valid (422)
+url: "{{baseUrl}}/tasks"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{tokenA}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Status Salah",
+      "description": "Status tidak dikenal",
+      "status": "selesai"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 422", function () { pm.response.to.have.status(422); });
+      pm.test("Error pada field status", function () { pm.expect(pm.response.json().errors).to.have.property("status"); });
+    language: text/javascript
+order: 2000

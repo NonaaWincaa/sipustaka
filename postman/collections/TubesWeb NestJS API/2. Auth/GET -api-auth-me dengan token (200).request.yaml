@@ -1,0 +1,15 @@
+$kind: http-request
+name: GET /api/auth/me dengan token (200)
+description: GET /api/auth/me dengan token (200)
+url: "{{baseUrl}}/auth/me"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{tokenA}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", function () { pm.response.to.have.status(200); });
+      pm.test("Mengembalikan user yang login", function () { const body = pm.response.json(); pm.expect(body.email).to.eql(pm.collectionVariables.get("userAEmail")); pm.expect(body).to.not.have.property("password"); });
+    language: text/javascript
+order: 8000

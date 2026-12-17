@@ -1,0 +1,15 @@
+$kind: http-request
+name: POST /api/auth/logout (200)
+description: POST /api/auth/logout (200)
+url: "{{baseUrl}}/auth/logout"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{tokenA}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", function () { pm.response.to.have.status(200); });
+      pm.test("Pesan logout", function () { pm.expect(pm.response.json().message).to.match(/logout/i); });
+    language: text/javascript
+order: 8000

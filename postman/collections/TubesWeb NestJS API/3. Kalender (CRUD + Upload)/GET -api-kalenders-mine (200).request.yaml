@@ -1,0 +1,15 @@
+$kind: http-request
+name: GET /api/kalenders/mine (200)
+description: GET /api/kalenders/mine (200)
+url: "{{baseUrl}}/kalenders/mine"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{tokenA}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", function () { pm.response.to.have.status(200); });
+      const body = pm.response.json(); const email = pm.collectionVariables.get("userAEmail"); pm.test("Hanya data milik user A", function () { pm.expect(body.data.length).to.be.above(0); pm.expect(body.data.every((item) => item.user.email === email)).to.be.true; });
+    language: text/javascript
+order: 7000

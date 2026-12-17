@@ -1,0 +1,14 @@
+$kind: http-request
+name: GET /api/kalenders/:id tidak ada (404)
+description: GET /api/kalenders/:id tidak ada (404)
+url: "{{baseUrl}}/kalenders/99999999"
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 404", function () { pm.response.to.have.status(404); });
+      pm.test("Pesan tidak ditemukan", function () { pm.expect(pm.response.json().message).to.match(/tidak ditemukan/i); });
+    language: text/javascript
+order: 6000

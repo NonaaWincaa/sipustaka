@@ -1,0 +1,24 @@
+$kind: http-request
+description: Register user A (201)
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Postman User A",
+      "email": "{{userAEmail}}",
+      "password": "password123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 201", function () { pm.response.to.have.status(201); });
+      const body = pm.response.json(); pm.test("Mendapat access_token", function () { pm.expect(body.access_token).to.be.a("string").and.not.empty; });
+      pm.test("Password tidak dikembalikan", function () { pm.expect(body.user).to.not.have.property("password"); });
+      pm.collectionVariables.set("tokenA", body.access_token);
+    language: text/javascript
+order: 2000

@@ -1,0 +1,20 @@
+$kind: http-request
+name: PATCH /api/tasks/:id milik user lain (403)
+description: PATCH /api/tasks/:id milik user lain (403)
+url: "{{baseUrl}}/tasks/{{taskId}}"
+method: PATCH
+headers:
+  Accept: application/json
+  Authorization: Bearer {{tokenB}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "done"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Status 403", function () { pm.response.to.have.status(403); });
+    language: text/javascript
+order: 6000

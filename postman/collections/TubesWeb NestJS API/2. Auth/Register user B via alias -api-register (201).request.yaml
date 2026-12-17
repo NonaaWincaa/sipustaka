@@ -1,0 +1,24 @@
+$kind: http-request
+name: Register user B via alias /api/register (201)
+description: Register user B via alias /api/register (201)
+url: "{{baseUrl}}/register"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Postman User B",
+      "email": "{{userBEmail}}",
+      "password": "password123",
+      "password_confirmation": "password123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 201", function () { pm.response.to.have.status(201); });
+      const body = pm.response.json(); pm.collectionVariables.set("tokenB", body.access_token); pm.test("Token user B tersimpan", function () { pm.expect(body.access_token).to.be.a("string").and.not.empty; });
+    language: text/javascript
+order: 4000

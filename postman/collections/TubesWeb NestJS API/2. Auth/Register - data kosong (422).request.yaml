@@ -1,0 +1,18 @@
+$kind: http-request
+description: Register - data kosong (422)
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: "{}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 422", function () { pm.response.to.have.status(422); });
+      const body = pm.response.json(); pm.test("Response memiliki message dan errors", function () { pm.expect(body).to.have.property("message"); pm.expect(body).to.have.property("errors"); });
+      const errors = pm.response.json().errors; pm.test("Errors menandai field wajib", function () { pm.expect(errors).to.have.property("name"); pm.expect(errors).to.have.property("email"); pm.expect(errors).to.have.property("password"); });
+    language: text/javascript
+order: 1000

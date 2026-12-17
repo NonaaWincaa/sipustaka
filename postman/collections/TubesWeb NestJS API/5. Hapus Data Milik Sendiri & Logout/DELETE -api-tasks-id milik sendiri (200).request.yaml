@@ -1,0 +1,15 @@
+$kind: http-request
+name: DELETE /api/tasks/:id milik sendiri (200)
+description: DELETE /api/tasks/:id milik sendiri (200)
+url: "{{baseUrl}}/tasks/{{taskId}}"
+method: DELETE
+headers:
+  Accept: application/json
+  Authorization: Bearer {{tokenA}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", function () { pm.response.to.have.status(200); });
+      pm.test("Task terhapus", function () { pm.expect(pm.response.json().message).to.match(/dihapus/i); });
+    language: text/javascript
+order: 1000

@@ -1,0 +1,31 @@
+$kind: http-request
+name: POST /api/kalenders upload PNG (201)
+description: POST /api/kalenders upload PNG (201)
+url: "{{baseUrl}}/kalenders"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{tokenA}}
+body:
+  type: formdata
+  content:
+    - type: text
+      key: title
+      value: Agenda Bergambar
+    - type: text
+      key: event_date
+      value: 2026-12-21
+    - type: text
+      key: description
+      value: Agenda dengan lampiran PNG
+    - type: file
+      key: file
+      src:
+        - postman/fixtures/poster.png
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 201", function () { pm.response.to.have.status(201); });
+      const body = pm.response.json(); pm.collectionVariables.set("kalenderFileId", body.data.id); pm.test("file_path tersimpan di uploads/kalenders", function () { pm.expect(body.data.file_path).to.match(/^uploads\/kalenders\//); });
+    language: text/javascript
+order: 10000

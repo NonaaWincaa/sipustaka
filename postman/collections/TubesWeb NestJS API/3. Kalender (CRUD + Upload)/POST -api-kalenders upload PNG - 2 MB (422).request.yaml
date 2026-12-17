@@ -1,0 +1,31 @@
+$kind: http-request
+name: POST /api/kalenders upload PNG > 2 MB (422)
+description: POST /api/kalenders upload PNG > 2 MB (422)
+url: "{{baseUrl}}/kalenders"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{tokenA}}
+body:
+  type: formdata
+  content:
+    - type: text
+      key: title
+      value: Agenda File Besar
+    - type: text
+      key: event_date
+      value: 2026-12-21
+    - type: text
+      key: description
+      value: Ukuran melebihi batas
+    - type: file
+      key: file
+      src:
+        - postman/fixtures/besar.png
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 422", function () { pm.response.to.have.status(422); });
+      pm.test("Pesan ukuran maksimal 2 MB", function () { pm.expect(pm.response.json().message).to.match(/2 MB/i); });
+    language: text/javascript
+order: 13000

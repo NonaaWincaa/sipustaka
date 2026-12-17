@@ -1,0 +1,22 @@
+$kind: http-request
+name: PATCH /api/kalenders/:id milik user lain (403)
+description: PATCH /api/kalenders/:id milik user lain (403)
+url: "{{baseUrl}}/kalenders/{{kalenderId}}"
+method: PATCH
+headers:
+  Accept: application/json
+  Authorization: Bearer {{tokenB}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Diretas User B"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 403", function () { pm.response.to.have.status(403); });
+      pm.test("Pesan forbidden", function () { pm.expect(pm.response.json().message).to.match(/tidak memiliki akses/i); });
+    language: text/javascript
+order: 8000

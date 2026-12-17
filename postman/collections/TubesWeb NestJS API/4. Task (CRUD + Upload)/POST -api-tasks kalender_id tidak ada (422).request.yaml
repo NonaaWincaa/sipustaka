@@ -1,0 +1,24 @@
+$kind: http-request
+name: POST /api/tasks kalender_id tidak ada (422)
+description: POST /api/tasks kalender_id tidak ada (422)
+url: "{{baseUrl}}/tasks"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{tokenA}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "kalender_id": 99999999,
+      "title": "Kalender Salah",
+      "description": "Kalender tidak ada"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 422", function () { pm.response.to.have.status(422); });
+      pm.test("Error pada field kalender_id", function () { pm.expect(pm.response.json().errors).to.have.property("kalender_id"); });
+    language: text/javascript
+order: 3000

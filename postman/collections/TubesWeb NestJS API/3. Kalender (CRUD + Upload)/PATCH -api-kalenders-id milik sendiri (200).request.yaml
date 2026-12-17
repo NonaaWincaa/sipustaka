@@ -1,0 +1,22 @@
+$kind: http-request
+name: PATCH /api/kalenders/:id milik sendiri (200)
+description: PATCH /api/kalenders/:id milik sendiri (200)
+url: "{{baseUrl}}/kalenders/{{kalenderId}}"
+method: PATCH
+headers:
+  Accept: application/json
+  Authorization: Bearer {{tokenA}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Agenda Postman Diperbarui"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", function () { pm.response.to.have.status(200); });
+      const body = pm.response.json(); pm.test("Judul terbarui", function () { pm.expect(body.data.title).to.eql("Agenda Postman Diperbarui"); });
+    language: text/javascript
+order: 9000

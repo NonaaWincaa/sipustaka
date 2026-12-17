@@ -1,0 +1,22 @@
+$kind: http-request
+description: Register email duplikat (409)
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Postman User A Duplikat",
+      "email": "{{userAEmail}}",
+      "password": "password123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 409", function () { pm.response.to.have.status(409); });
+      pm.test("Pesan email sudah terdaftar", function () { pm.expect(pm.response.json().message).to.match(/sudah terdaftar/i); });
+    language: text/javascript
+order: 3000

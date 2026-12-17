@@ -1,0 +1,21 @@
+$kind: http-request
+description: Login user A (200)
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{userAEmail}}",
+      "password": "password123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", function () { pm.response.to.have.status(200); });
+      const body = pm.response.json(); pm.collectionVariables.set("tokenA", body.access_token); pm.test("Login mengembalikan token", function () { pm.expect(body.access_token).to.be.a("string").and.not.empty; });
+    language: text/javascript
+order: 6000

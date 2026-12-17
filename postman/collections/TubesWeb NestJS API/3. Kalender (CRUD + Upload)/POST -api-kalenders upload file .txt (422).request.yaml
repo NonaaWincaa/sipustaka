@@ -1,0 +1,31 @@
+$kind: http-request
+name: POST /api/kalenders upload file .txt (422)
+description: POST /api/kalenders upload file .txt (422)
+url: "{{baseUrl}}/kalenders"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{tokenA}}
+body:
+  type: formdata
+  content:
+    - type: text
+      key: title
+      value: Agenda File Salah
+    - type: text
+      key: event_date
+      value: 2026-12-21
+    - type: text
+      key: description
+      value: File teks tidak diizinkan
+    - type: file
+      key: file
+      src:
+        - postman/fixtures/catatan.txt
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 422", function () { pm.response.to.have.status(422); });
+      pm.test("Error validasi file", function () { pm.expect(pm.response.json()).to.have.property("errors"); pm.expect(pm.response.json().errors).to.have.property("file"); });
+    language: text/javascript
+order: 12000

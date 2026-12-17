@@ -1,0 +1,14 @@
+$kind: http-request
+name: GET /api/kalenders publik (200)
+description: GET /api/kalenders publik (200)
+url: "{{baseUrl}}/kalenders"
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", function () { pm.response.to.have.status(200); });
+      const body = pm.response.json(); pm.test("Daftar memuat kalender yang dibuat", function () { const id = Number(pm.collectionVariables.get("kalenderId")); pm.expect(body.data.some((item) => item.id === id)).to.be.true; });
+    language: text/javascript
+order: 4000

@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 331710a4-d038-4ab6-8f58-4b498992c88f
+
+cloudResources:
+  collections:
+    ../postman/collections/TubesWeb NestJS API: b6d5a0ba-4e32-4455-8445-93c5e7346f70
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

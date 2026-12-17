@@ -1,0 +1,23 @@
+$kind: http-request
+name: PATCH /api/tasks/:id status milik sendiri (200)
+description: PATCH /api/tasks/:id status milik sendiri (200)
+url: "{{baseUrl}}/tasks/{{taskId}}"
+method: PATCH
+headers:
+  Accept: application/json
+  Authorization: Bearer {{tokenA}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "done",
+      "title": "Task Postman Selesai"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", function () { pm.response.to.have.status(200); });
+      const body = pm.response.json(); pm.test("Status dan judul terbarui", function () { pm.expect(body.data.status).to.eql("done"); pm.expect(body.data.title).to.eql("Task Postman Selesai"); });
+    language: text/javascript
+order: 7000

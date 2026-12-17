@@ -1,0 +1,24 @@
+$kind: http-request
+name: POST /api/kalenders berhasil (201)
+description: POST /api/kalenders berhasil (201)
+url: "{{baseUrl}}/kalenders"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{tokenA}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Agenda Postman",
+      "event_date": "2026-12-20",
+      "description": "Agenda untuk pengujian Postman"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 201", function () { pm.response.to.have.status(201); });
+      const body = pm.response.json(); pm.collectionVariables.set("kalenderId", body.data.id); pm.test("Data kalender milik user login", function () { pm.expect(body.data.user_id).to.eql(body.data.user.id); pm.expect(body.data.title).to.eql("Agenda Postman"); });
+    language: text/javascript
+order: 3000

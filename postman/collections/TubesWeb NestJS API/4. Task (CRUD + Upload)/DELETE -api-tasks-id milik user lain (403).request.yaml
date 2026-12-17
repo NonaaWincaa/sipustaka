@@ -1,0 +1,13 @@
+$kind: http-request
+name: DELETE /api/tasks/:id milik user lain (403)
+description: DELETE /api/tasks/:id milik user lain (403)
+url: "{{baseUrl}}/tasks/{{taskId}}"
+method: DELETE
+headers:
+  Accept: application/json
+  Authorization: Bearer {{tokenB}}
+scripts:
+  - type: afterResponse
+    code: pm.test("Status 403", function () { pm.response.to.have.status(403); });
+    language: text/javascript
+order: 11000

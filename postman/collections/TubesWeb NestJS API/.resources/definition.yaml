@@ -1,0 +1,24 @@
+$kind: collection
+description: Koleksi Postman pengujian REST API TubesWeb (NestJS + TypeORM + MySQL). Jalankan dengan Newman atau Postman Collection Runner.
+variables:
+  baseUrl: http://localhost:3001/api
+  runSuffix: ""
+  userAEmail: ""
+  userBEmail: ""
+  tokenA: ""
+  tokenB: ""
+  kalenderId: ""
+  kalenderFileId: ""
+  taskId: ""
+  taskFileId: ""
+scripts:
+  - type: http:beforeRequest
+    code: |-
+      // Email unik per run agar pengujian 409 (duplikat) tetap dapat diulang.
+      if (!pm.collectionVariables.get("runSuffix")) {
+        const suffix = Date.now();
+        pm.collectionVariables.set("runSuffix", String(suffix));
+        pm.collectionVariables.set("userAEmail", "postman-a-" + suffix + "@tubesweb.test");
+        pm.collectionVariables.set("userBEmail", "postman-b-" + suffix + "@tubesweb.test");
+      }
+    language: text/javascript

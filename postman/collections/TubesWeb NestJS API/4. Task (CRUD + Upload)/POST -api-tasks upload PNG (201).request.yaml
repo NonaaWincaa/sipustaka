@@ -1,0 +1,34 @@
+$kind: http-request
+name: POST /api/tasks upload PNG (201)
+description: POST /api/tasks upload PNG (201)
+url: "{{baseUrl}}/tasks"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{tokenA}}
+body:
+  type: formdata
+  content:
+    - type: text
+      key: title
+      value: Task Bergambar
+    - type: text
+      key: description
+      value: Task dengan lampiran PNG
+    - type: text
+      key: kalender_id
+      value: "{{kalenderId}}"
+    - type: text
+      key: status
+      value: in_progress
+    - type: file
+      key: file
+      src:
+        - postman/fixtures/poster.png
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 201", function () { pm.response.to.have.status(201); });
+      const body = pm.response.json(); pm.collectionVariables.set("taskFileId", body.data.id); pm.test("File task tersimpan dan status in_progress", function () { pm.expect(body.data.file_path).to.match(/^uploads\/tasks\//); pm.expect(body.data.status).to.eql("in_progress"); });
+    language: text/javascript
+order: 9000

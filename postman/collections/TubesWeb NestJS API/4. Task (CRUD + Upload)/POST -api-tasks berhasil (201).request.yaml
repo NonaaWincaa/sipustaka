@@ -1,0 +1,24 @@
+$kind: http-request
+name: POST /api/tasks berhasil (201)
+description: POST /api/tasks berhasil (201)
+url: "{{baseUrl}}/tasks"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{tokenA}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "kalender_id": "{{kalenderId}}",
+      "title": "Task Postman",
+      "description": "Task untuk pengujian Postman"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 201", function () { pm.response.to.have.status(201); });
+      const body = pm.response.json(); pm.collectionVariables.set("taskId", body.data.id); pm.test("Status awal todo", function () { pm.expect(body.data.status).to.eql("todo"); pm.expect(String(body.data.kalender_id)).to.eql(String(pm.collectionVariables.get("kalenderId"))); });
+    language: text/javascript
+order: 1000

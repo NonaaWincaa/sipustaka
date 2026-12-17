@@ -1,0 +1,22 @@
+$kind: http-request
+name: POST /api/tasks memakai kalender user lain (403)
+description: POST /api/tasks memakai kalender user lain (403)
+url: "{{baseUrl}}/tasks"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{tokenB}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "kalender_id": "{{kalenderId}}",
+      "title": "Task User B",
+      "description": "Memakai kalender milik user A"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Status 403", function () { pm.response.to.have.status(403); });
+    language: text/javascript
+order: 4000
